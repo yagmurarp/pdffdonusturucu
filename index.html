@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PDF Dönüştürücü</title>
+  <style>
+    body{font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 16px;}
+    h1{margin-bottom:8px}
+    .card{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:16px 0;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+    .row{display:flex;gap:16px;flex-wrap:wrap}
+    .row .card{flex:1 1 280px}
+    button{padding:10px 14px;border-radius:10px;border:1px solid #111;background:#111;color:white;cursor:pointer}
+    input[type=file]{display:block;margin:12px 0}
+    .flash{background:#fff7ed;border:1px solid #fed7aa;padding:10px 12px;border-radius:10px;color:#7c2d12}
+    footer{margin-top:32px;color:#6b7280;font-size:13px}
+  </style>
+</head>
+<body>
+  <h1>📄 PDF & Excel & Word Dönüştürücü</h1>
+  <p>Dosyanı seç, dönüştür, indir. (Railway uyumlu) </p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="row">
+    <div class="card">
+      <h3>PDF → Word (DOCX)</h3>
+      <form action="/pdf-to-word" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="application/pdf" required>
+        <button type="submit">Dönüştür</button>
+      </form>
+      <small>Metin tabanlı PDF'lerde en iyi sonuç.</small>
+    </div>
+
+    <div class="card">
+      <h3>PDF → Excel (XLSX)</h3>
+      <form action="/pdf-to-excel" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="application/pdf" required>
+        <button type="submit">Dönüştür</button>
+      </form>
+      <small>Tabloları bulursa ayrı sayfalara aktarır.</small>
+    </div>
+
+    <div class="card">
+      <h3>Excel → Word (DOCX)</h3>
+      <form action="/excel-to-word" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".xlsx,.xls" required>
+        <button type="submit">Dönüştür</button>
+      </form>
+      <small>Tüm sayfaları ardışık olarak dokümana döker.</small>
+    </div>
+  </div>
+
+  <footer>Made with ❤️ • Flask • Railway</footer>
+</body>
+</html>
